@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniFlash | Anime World</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0f1f, #1a1a2e, #16213e);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 52, 96, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      color: #e94560;
+    }
+
+    nav a {
+      margin: 0 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #e94560;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: url("https://wallpapercave.com/wp/wp6786016.jpg") center/cover no-repeat;
+      color: #fff;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .hero h2 {
+      font-size: 50px;
+      position: relative;
+      z-index: 2;
+      animation: glow 2s infinite alternate;
+    }
+
+    .hero p {
+      font-size: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #e94560, 0 0 20px #e94560; }
+      to { text-shadow: 0 0 25px #ff2058, 0 0 50px #ff2058; }
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 50px;
+    }
+
+    .card {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.7);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .card h3 {
+      margin: 15px 0 10px;
+      color: #e94560;
+    }
+
+    /* Floating button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #e94560;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: none;
+      transition: 0.3s;
+    }
+
+    #scrollTopBtn:hover {
+      background: #ff2058;
+      transform: scale(1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #0f3460;
+      margin-top: 40px;
+    }
+
+    /* Search Box */
+    .search-bar {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .search-bar input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <h1>AniFlash</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">News</a>
+      <a href="#">Reviews</a>
+      <a href="#">Top Anime</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h2>Welcome to AniFlash 🌸</h2>
+    <p>Your ultimate destination for anime news, reviews & updates!</p>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <input type="text" id="searchBox" placeholder="Search Anime...">
+  </div>
+
+  <!-- CONTENT CARDS -->
+  <section class="content" id="animeList">
+    <div class="card">
+      <img src="https://wallpapercave.com/wp/wp4669966.jpg" alt="Anime News">
+      <h3>Latest Anime News</h3>
+      <p>Stay updated with the newest releases, announcements, and trends in the anime world.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://wallpapercave.com/wp/wp5160482.jpg" alt="Anime Reviews">
+      <h3>Anime Reviews</h3>
+      <p>Find honest reviews and ratings for your favorite anime series and movies.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://wallpapercave.com/wp/wp10729559.jpg" alt="Top Anime">
+      <h3>Top Anime Picks</h3>
+      <p>Explore our curated list of the best anime you must watch this year!</p>
+    </div>
+  </section>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scrollTopBtn">⬆</button>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>⚡ AniFlash © 2025 | Made for Anime Fans Only</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Scroll to top button
+    let scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = function() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    scrollBtn.onclick = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Search filter for anime cards
+    document.getElementById("searchBox").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let cards = document.querySelectorAll(".card");
+      cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(filter) ? "block" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
